@@ -23,18 +23,15 @@ export default function LogIndex() {
   return (
     <main>
       <Navbar />
-      <section className="pt-28 pb-20 md:pt-36 bg-gray-50/60 min-h-screen">
-        <div className="max-w-5xl mx-auto px-5">
-          <p className="text-hive-orange font-semibold text-sm uppercase tracking-wider mb-3">
-            Build log
-          </p>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-forge-black tracking-tight mb-4">
+      <section className="min-h-screen bg-field pb-20 pt-28">
+        <div className="mx-auto max-w-3xl px-5">
+          <h1 className="font-display text-4xl font-medium tracking-tight text-ink md:text-5xl">
             What shipped. What broke. Whose fault.
           </h1>
-          <p className="text-lg text-forge-black/60 max-w-2xl mb-10">
+          <p className="mb-10 mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
             Every post ends with the rule I added so the same mistake doesn&apos;t
             happen twice.{" "}
-            <a href="/log/rss.xml" className="underline hover:text-hive-orange">
+            <a href="/log/rss.xml" className="font-bold text-ink underline underline-offset-2">
               RSS feed
             </a>
           </p>

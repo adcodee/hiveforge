@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import CookieBanner from "@/components/CookieBanner";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — HiveForge",
@@ -9,24 +12,25 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-white py-20 px-5">
-      <div className="max-w-3xl mx-auto">
+    <main className="min-h-screen bg-field">
+      <Navbar />
+      <div className="mx-auto max-w-3xl px-5 pb-20 pt-28">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-hive-orange font-semibold text-sm mb-10 hover:underline"
+          className="mb-10 inline-block text-sm font-bold text-ink underline underline-offset-2"
         >
-          ← Back to HiveForge
+          Back to HiveForge
         </Link>
 
-        <h1 className="text-4xl font-extrabold text-forge-black mb-2">Privacy Policy</h1>
-        <p className="text-forge-black/40 text-sm mb-10">Last updated: December 2026</p>
+        <h1 className="mb-2 font-display text-4xl font-medium text-ink">Privacy Policy</h1>
+        <p className="text-faint text-sm mb-10">Last updated: December 2026</p>
 
-        <div className="prose prose-sm max-w-none text-forge-black/70 space-y-8">
+        <div className="prose prose-sm max-w-none text-muted space-y-8">
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">1. Who we are</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">1. Who we are</h2>
             <p>
               HiveForge is the name Adule Grant, a sole trader in Wiltshire, UK, uses for the software he builds and the build log on this site. Our website address is{" "}
-              <a href="https://hiveforge.co.uk" className="text-hive-orange hover:underline">
+              <a href="https://hiveforge.co.uk" className="text-gold hover:underline">
                 hiveforge.co.uk
               </a>
               .
@@ -35,7 +39,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">2. What data we collect</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">2. What data we collect</h2>
             <p>When you use the chat on our website:</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>
@@ -51,7 +55,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">3. How we use your data</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">3. How we use your data</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>To answer your questions in the chat</li>
               <li>To reply to you by email if you ask us to</li>
@@ -61,14 +65,14 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">4. Legal basis (UK GDPR)</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">4. Legal basis (UK GDPR)</h2>
             <p>
               We process chat messages and any email you send us under <strong>legitimate interests</strong>: specifically, to answer a question you chose to ask. Analytics data is processed only with your <strong>consent</strong>, which you can withdraw at any time by declining cookies.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">5. Third-party services</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">5. Third-party services</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>
                 <strong>Resend</strong>: delivers the emails you choose to send us from the chat (resend.com privacy policy applies)
@@ -93,21 +97,21 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">6. Cookies</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">6. Cookies</h2>
             <p>
               We use cookies only for website analytics (Google Analytics 4), and only if you choose to accept them. Until you accept, the analytics script isn't loaded at all and no analytics cookies are set. You can change your choice at any time with the &ldquo;Cookie settings&rdquo; link at the bottom of every page; declining after accepting removes the analytics cookies. We store your choice in your browser&apos;s local storage so we don&apos;t ask on every visit.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">7. Data retention</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">7. Data retention</h2>
             <p>
               Emails you send us from the chat are kept for up to 12 months, then deleted. Chat messages that are not emailed to us are not stored by us.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">8. Your rights</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">8. Your rights</h2>
             <p>Under UK GDPR you have the right to:</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Access the personal data we hold about you</li>
@@ -122,7 +126,7 @@ export default function PrivacyPolicy() {
                 href="https://ico.org.uk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-hive-orange hover:underline"
+                className="text-gold hover:underline"
               >
                 ICO (ico.org.uk)
               </a>
@@ -131,13 +135,15 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-forge-black mb-3">9. Changes to this policy</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">9. Changes to this policy</h2>
             <p>
               We may update this policy from time to time. Material changes will be noted at the top of this page with an updated date.
             </p>
           </section>
         </div>
       </div>
+      <Footer />
+      <CookieBanner />
     </main>
   );
 }

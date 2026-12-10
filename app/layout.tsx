@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { Outfit } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 import { SOCIAL_LINKS } from "@/components/social-links";
 
-// Self-hosted via next/font instead of a CSS @import from
-// fonts.googleapis.com - the @import was render-blocking and added an
-// avoidable network round-trip on a site whose whole pitch is page speed.
-const dmSans = DM_Sans({
+// Self-hosted via next/font. Outfit matches the geometric wordmark on the banner.
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-outfit",
   display: "swap",
 });
+
+const themeScript = `(function(){try{var s=localStorage.getItem("hf-theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
 const TITLE = "HiveForge — taxi driver building real software with AI agents";
 const DESCRIPTION =
@@ -64,7 +64,7 @@ const jsonLd = {
       "@id": "https://hiveforge.co.uk/#hiveforge",
       name: "HiveForge",
       url: "https://hiveforge.co.uk",
-      logo: "https://hiveforge.co.uk/Icon-Logo.png",
+      logo: "https://hiveforge.co.uk/brand/mark-dark.jpg",
       founder: { "@id": "https://hiveforge.co.uk/#adule" },
       foundingDate: "2026-04",
       sameAs: ["https://www.facebook.com/HiveForgeUK"],
@@ -78,14 +78,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`scroll-smooth ${dmSans.variable}`}>
+    <html lang="en-GB" className={`scroll-smooth ${outfit.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-white antialiased font-body">
+      <body className="bg-field text-ink antialiased font-body">
         {children}
         <Analytics />
       </body>

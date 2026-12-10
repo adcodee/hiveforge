@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Lightbulb } from "lucide-react";
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
@@ -56,36 +56,32 @@ export default async function LogPostPage({
   return (
     <main>
       <Navbar />
-      <article className="pt-28 pb-20 md:pt-36">
-        <div className="max-w-2xl mx-auto px-5">
-          <Link
-            href="/log"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-forge-black/50 hover:text-hive-orange mb-8"
-          >
-            <ArrowLeft size={14} /> All posts
+      <article className="bg-field pb-20 pt-28">
+        <div className="mx-auto max-w-2xl px-5">
+          <Link href="/log" className="mb-8 inline-block text-sm font-bold text-muted hover:text-ink">
+            All posts
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2 mb-4 text-sm text-forge-black/50">
+          <div className="mb-4 mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
             <OutcomeBadge outcome={post.outcome} />
-            <span className="font-semibold text-forge-black/70">{post.project}</span>
-            <span>·</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span className="font-bold text-ink">{post.project}</span>
+            <time dateTime={post.date} className="text-muted">
+              {formatDate(post.date)}
+            </time>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold text-forge-black tracking-tight leading-tight mb-4">
+          <h1 className="font-display text-3xl font-medium leading-tight tracking-tight text-ink md:text-5xl">
             {post.title}
           </h1>
-          <p className="text-lg text-forge-black/60 mb-10">{post.summary}</p>
+          <p className="mb-10 mt-4 text-lg leading-relaxed text-muted">{post.summary}</p>
 
           <div className="post-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
 
-          <aside className="mt-12 rounded-2xl border border-hive-orange/30 bg-hive-orange/5 p-6">
-            <div className="flex items-center gap-2 text-hive-orange font-bold text-sm uppercase tracking-wider mb-3">
-              <Lightbulb size={16} /> The rule I added
-            </div>
-            <p className="text-forge-black font-semibold mb-3">{post.rule}</p>
-            <p className="text-sm text-forge-black/50">
-              Whose fault: <span className="font-semibold text-forge-black/70">{CAUSE_LABEL[post.cause]}</span>
+          <aside className="mt-12 border-l-2 border-gold pl-5">
+            <p className="font-display text-xl font-medium text-ink">The rule I added</p>
+            <p className="mt-3 font-bold text-ink">{post.rule}</p>
+            <p className="mt-3 text-sm text-muted">
+              Whose fault: <span className="font-bold text-ink">{CAUSE_LABEL[post.cause]}</span>
             </p>
           </aside>
         </div>

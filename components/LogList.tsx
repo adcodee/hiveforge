@@ -12,13 +12,13 @@ export default function LogList({ posts }: { posts: LogPost[] }) {
   const shown = project ? posts.filter((p) => p.project === project) : posts;
 
   const chip = (active: boolean) =>
-    `text-sm font-semibold px-4 py-1.5 rounded-full border transition-colors ${
+    `text-sm font-medium px-3 py-1.5 border ${
       active
-        ? "bg-hive-orange text-white border-hive-orange"
-        : "border-gray-200 text-forge-black/60 hover:border-hive-orange hover:text-hive-orange"
+        ? "bg-gold-fill text-gold-ink border-gold-fill"
+        : "border-line text-muted hover:border-gold hover:text-gold"
     }`;
 
-  if (posts.length === 0) return <p className="text-forge-black/50">No posts yet.</p>;
+  if (posts.length === 0) return <p className="text-muted">No posts yet.</p>;
 
   return (
     <>
@@ -40,7 +40,7 @@ export default function LogList({ posts }: { posts: LogPost[] }) {
           ))}
         </div>
       )}
-      <div className="grid md:grid-cols-2 gap-5">
+      <div className={`grid gap-4 ${shown.length > 1 ? "md:grid-cols-2" : ""}`}>
         {shown.map((post) => (
           <LogCard key={post.slug} post={post} />
         ))}
