@@ -6,15 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "social": "node scripts/social.mjs"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
     "lucide-react": "^0.468.0",
+    "marked": "^18.4.1",
     "next": "^15.1.0",
     "openai": "^6.38.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "resend": "^6.10.0"
+    "resend": "^6.10.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

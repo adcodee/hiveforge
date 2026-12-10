@@ -1,36 +1,42 @@
-import { Search, Code, Rocket, BarChart3, Video } from "lucide-react";
+import { FileText, ListChecks, Bot, Eye, FlaskConical, Lightbulb } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 
 const steps = [
   {
-    icon: Search,
+    icon: FileText,
     num: "01",
-    title: "Research",
-    body: "We look at the job: website, app, backend, or all three.",
+    title: "Spec it",
+    body: "Say exactly what should exist, and what shouldn't. Most AI mistakes start with a vague ask.",
   },
   {
-    icon: Code,
+    icon: ListChecks,
     num: "02",
-    title: "Build",
-    body: "We build the site, the product, or the system — with your brand on it.",
+    title: "Plan it",
+    body: "Break the work into steps small enough to check one at a time.",
   },
   {
-    icon: Rocket,
+    icon: Bot,
     num: "03",
-    title: "Go live",
-    body: "Websites go live in 48 hours. Software follows the quoted itinerary.",
+    title: "Agents build",
+    body: "AI coding agents write the code, one step at a time.",
   },
   {
-    icon: Video,
+    icon: Eye,
     num: "04",
-    title: "Onboarding call",
-    body: "A call plus a Loom: how to run what we built, not a 40-page handover PDF.",
+    title: "Review it",
+    body: "A second agent, and me, read every change before it's allowed near the live app.",
   },
   {
-    icon: BarChart3,
+    icon: FlaskConical,
     num: "05",
-    title: "Keep growing",
-    body: "Optional retainer for hosting, fixes, and small changes. Bigger work is quoted.",
+    title: "Test it",
+    body: "Tests and CI run before anything ships. If it isn't checked, it isn't done.",
+  },
+  {
+    icon: Lightbulb,
+    num: "06",
+    title: "Add a rule",
+    body: "When something breaks, the fix becomes a rule the agents follow next time.",
   },
 ];
 
@@ -41,13 +47,13 @@ export default function HowItWorks() {
         <Reveal>
           <div className="text-center mb-16">
             <p className="text-hive-orange font-semibold text-sm uppercase tracking-wider mb-3">
-              Simple process
+              How I build
             </p>
             <h2 className="text-3xl md:text-5xl font-extrabold text-forge-black mb-4">
-              How a job runs
+              I set the rules. The agents write the code.
             </h2>
             <p className="text-forge-black/50 text-lg max-w-xl mx-auto">
-              Websites in 48 hours. Custom software on a short, named itinerary.
+              The same six steps for every change, from a one-line fix to a whole new app.
             </p>
           </div>
         </Reveal>

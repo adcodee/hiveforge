@@ -1,6 +1,4 @@
-"use client";
-
-import { ArrowRight, Clock, Smartphone, TrendingUp } from "lucide-react";
+import { ArrowRight, Bot, Car, ShieldCheck } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -11,55 +9,46 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-5">
         <div className="max-w-3xl">
-          {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-hive-orange/10 text-hive-orange text-sm font-semibold px-4 py-1.5 rounded-full mb-6 animate-fade-in">
-            <Clock size={14} />
-            Software · web · design · AI
+            <Bot size={14} />
+            The honest build log
           </div>
 
-          {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] tracking-tight text-forge-black mb-6 animate-fade-up">
-            An agency that builds the{" "}
-            <span className="text-gradient-orange">
-              site, the app and the backend.
-            </span>
+            Taxi driver building{" "}
+            <span className="text-gradient-orange">real software with AI agents.</span>
           </h1>
 
-          {/* Subheadline */}
           <p className="text-lg md:text-xl text-forge-black/60 leading-relaxed mb-8 max-w-xl animate-fade-up stagger-2">
-            HiveForge does software, web development, design and AI.
-            Websites in 48 hours. Custom systems when a brochure site is not enough.
-            You only pay if you are happy with the work.
+            I drive a taxi in Wiltshire. The rest of the time I direct AI agents
+            to build the software my trade runs on. This is the log: what shipped,
+            what broke, whether it was me or the AI, and the rule I added so it
+            doesn&apos;t happen twice.
           </p>
 
-          {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 mb-12 animate-fade-up stagger-3">
             <a
-              href="#pricing"
+              href="/log"
               className="group inline-flex items-center justify-center gap-2 bg-hive-orange text-white text-lg font-bold px-8 py-4 rounded-xl forge-glow hover:scale-[1.02] transition-transform"
             >
-              See prices
+              Read the build log
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="#work"
+              href="#products"
               className="inline-flex items-center justify-center gap-2 border-2 border-forge-navy/20 text-forge-navy text-lg font-semibold px-8 py-4 rounded-xl hover:bg-forge-navy/5 transition-colors"
             >
-              See a live example
+              See what I&apos;ve built
             </a>
           </div>
 
-          {/* Trust pills */}
           <div className="flex flex-wrap gap-4 animate-fade-up stagger-4">
             {[
-              { icon: Smartphone, text: "Websites and apps" },
-              { icon: TrendingUp, text: "Custom software" },
-              { icon: Clock, text: "Sites live in 48 hours" },
+              { icon: Car, text: "Built from the driver's seat" },
+              { icon: Bot, text: "AI agents write the code" },
+              { icon: ShieldCheck, text: "Reviewed and tested before it ships" },
             ].map(({ icon: Icon, text }) => (
-              <div
-                key={text}
-                className="flex items-center gap-2 text-sm text-forge-black/50 font-medium"
-              >
+              <div key={text} className="flex items-center gap-2 text-sm text-forge-black/50 font-medium">
                 <Icon size={16} className="text-hive-orange" />
                 {text}
               </div>

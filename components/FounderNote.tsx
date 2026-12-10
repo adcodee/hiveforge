@@ -14,15 +14,18 @@ export default function FounderNote() {
               <p className="text-hive-orange font-semibold text-sm uppercase tracking-wider mb-2">
                 Who&apos;s actually doing this
               </p>
+              <p className="text-forge-black/70 leading-relaxed mb-3">
+                Just me. No agency team, no computer science degree. I drive a
+                taxi in Wiltshire: council school runs, hospital trips, airport
+                transfers. Small operators still run on paper, spreadsheets and
+                missed calls, and when you&apos;re driving you can&apos;t answer
+                the phone. So I built the system I needed, and kept going.
+              </p>
               <p className="text-forge-black/70 leading-relaxed">
-                No agency team, no computer science degree — just me. I&apos;ve been
-                coding as a hobbyist since 2020, building real sites and using AI
-                to move faster. Most of what I know now came from that: learning
-                how to prompt properly, how to say what you actually want so the
-                AI gives you a usable answer instead of a guess, and which model
-                is actually good at which job. Patch Access is what that looks
-                like when it&apos;s not a side project — a real business running
-                on it, every day.
+                I direct AI agents the way a lead directs a team: I write the
+                spec, they write the code, and nothing ships until it&apos;s been
+                reviewed and tested. When it goes wrong, I write it up here,
+                including when it was my fault.
               </p>
               <p className="text-forge-black/40 text-sm mt-3">— Adule, HiveForge</p>
             </div>

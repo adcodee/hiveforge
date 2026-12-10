@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "HiveForge — software, web, design and AI";
+export const alt = "HiveForge — taxi driver building real software with AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -53,15 +53,15 @@ export default async function Image() {
               display: "flex",
             }}
           >
-            Software, web, design and AI
+            Taxi driver building real software with AI agents
           </div>
           <div style={{ fontSize: 28, color: "rgba(255,255,255,0.6)", display: "flex" }}>
-            Websites live in 48 hours. You only pay if you&apos;re happy.
+            The honest build log: what shipped, what broke, whose fault.
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 12 }}>
-          {["Software", "Web", "Design", "AI"].map((label, i) => (
+          {["Patch Access", "Brass", "Lang", "Build log"].map((label, i) => (
             <div
               key={label}
               style={{

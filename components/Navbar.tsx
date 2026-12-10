@@ -5,11 +5,13 @@ import Image from 'next/image';
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#products", label: "Products" },
+  { href: "/log", label: "Build log" },
+  { href: "/#how-it-works", label: "How I build" },
 ];
+
+// The chat widget listens for this event, so "Ask the AI" works from any page.
+const openChat = () => window.dispatchEvent(new Event("hiveforge:open-chat"));
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -18,7 +20,7 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2">
           <div className="w-9 h-9 flex items-center justify-center">
             <Image
               src="/Icon-Logo.svg"
@@ -45,12 +47,13 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={openChat}
             className="bg-hive-orange text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-hive-orange/90 transition-colors"
           >
-            Talk to Adule
-          </a>
+            Ask the AI
+          </button>
         </div>
 
         {/* Mobile menu toggle */}
@@ -76,13 +79,16 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mt-3 block text-center bg-hive-orange text-white font-semibold py-3 rounded-lg"
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openChat();
+            }}
+            className="mt-3 block w-full text-center bg-hive-orange text-white font-semibold py-3 rounded-lg"
           >
-            Talk to Adule
-          </a>
+            Ask the AI
+          </button>
         </div>
       )}
     </nav>

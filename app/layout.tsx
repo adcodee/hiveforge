@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { SOCIAL_LINKS } from "@/components/social-links";
 
 // Self-hosted via next/font instead of a CSS @import from
 // fonts.googleapis.com - the @import was render-blocking and added an
@@ -12,23 +13,17 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const TITLE = "HiveForge — taxi driver building real software with AI agents";
+const DESCRIPTION =
+  "Adule Grant drives a taxi in Wiltshire and builds software by directing AI agents: Patch Access, Brass, Lang and more. The honest build log: what shipped, what broke, whose fault.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hiveforge.co.uk"),
-  title: "HiveForge — Software, web, design and AI",
-  description:
-    "HiveForge is a South West UK software, web development, design and AI agency. Websites, custom apps and backend systems. Live example: Patch Access.",
-  keywords: [
-    "software agency South West UK",
-    "web development Wiltshire",
-    "web design Salisbury",
-    "AI agency Wiltshire",
-    "custom app development South West",
-    "HiveForge",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "HiveForge — Software, web, design and AI",
-    description:
-      "Websites, custom software and AI, built by HiveForge. See Patch Access live.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     locale: "en_GB",
     url: "https://hiveforge.co.uk",
@@ -36,44 +31,45 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HiveForge — Software, web, design and AI",
-    description:
-      "Websites, custom software and AI, built by HiveForge. See Patch Access live.",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/log/rss.xml" },
   },
   robots: { index: true, follow: true },
   // app/icon.png + app/apple-icon.png (Next.js file convention) generate the
-  // right <link> tags automatically - the old manual entry pointed straight
-  // at the raw 2000x2000, 1.3MB source logo as the favicon.
+  // right <link> tags automatically.
 };
 
-/* ---------- JSON-LD structured data for Local Business ----------
-   South West UK is the real target market (per agency brief); "United
-   Kingdom" as areaServed was too broad to carry any local-search weight -
-   Google's local ranking signals discount country-level scope almost
-   entirely. Town list matches the original brief's Phase 4 priority order,
-   still true after the broader software/web/design/AI service pivot -
-   the pivot changed WHAT HiveForge sells, not WHERE. */
+/* ---------- JSON-LD ----------
+   HiveForge is a sole trade and a build log, not a local agency, so this
+   describes the person and the brand rather than a ProfessionalService with a
+   service area and phone number. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "HiveForge",
-  description:
-    "Software, web development, design and AI. Websites, custom apps and backend systems.",
-  url: "https://hiveforge.co.uk",
-  areaServed: [
-    { "@type": "City", name: "Salisbury" },
-    { "@type": "City", name: "Warminster" },
-    { "@type": "City", name: "Trowbridge" },
-    { "@type": "City", name: "Bath" },
-    { "@type": "City", name: "Andover" },
-    { "@type": "City", name: "Amesbury" },
-    { "@type": "City", name: "Devizes" },
-    { "@type": "AdministrativeArea", name: "Wiltshire" },
-    { "@type": "AdministrativeArea", name: "South West England" },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://hiveforge.co.uk/#adule",
+      name: "Adule Grant",
+      jobTitle: "Founder and developer, HiveForge",
+      url: "https://hiveforge.co.uk",
+      homeLocation: { "@type": "AdministrativeArea", name: "Wiltshire, England" },
+      sameAs: SOCIAL_LINKS.map((s) => s.href),
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hiveforge.co.uk/#hiveforge",
+      name: "HiveForge",
+      url: "https://hiveforge.co.uk",
+      logo: "https://hiveforge.co.uk/Icon-Logo.png",
+      founder: { "@id": "https://hiveforge.co.uk/#adule" },
+      foundingDate: "2026-04",
+      sameAs: ["https://www.facebook.com/HiveForgeUK"],
+    },
   ],
-  founder: { "@type": "Person", name: "Adule" },
-  priceRange: "££",
-  serviceType: ["Software Development", "Web Design", "AI"],
 };
 
 export default function RootLayout({

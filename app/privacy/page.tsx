@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
         </Link>
 
         <h1 className="text-4xl font-extrabold text-forge-black mb-2">Privacy Policy</h1>
-        <p className="text-forge-black/40 text-sm mb-10">Last updated: May 2025</p>
+        <p className="text-forge-black/40 text-sm mb-10">Last updated: December 2026</p>
 
         <div className="prose prose-sm max-w-none text-forge-black/70 space-y-8">
           <section>
@@ -36,12 +36,14 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-xl font-bold text-forge-black mb-3">2. What data we collect</h2>
-            <p>When you use the contact form on our website, we collect:</p>
+            <p>When you use the chat on our website:</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
-              <li>Your name</li>
-              <li>Your phone number or email address</li>
-              <li>Your trade and location</li>
-              <li>Any additional message you provide</li>
+              <li>
+                The messages you type are sent to an AI service (xAI) to generate a reply. We do not store chat messages on our own systems.
+              </li>
+              <li>
+                If you choose &ldquo;Email this chat to Adule&rdquo;, we collect your email address, your message and the chat so far, and email them to Adule. We also send one confirmation email to the address you gave.
+              </li>
             </ul>
             <p className="mt-3">
               We also collect standard server logs (IP address, browser type, pages visited) and, if you accept cookies, analytics data via Google Analytics 4.
@@ -51,8 +53,9 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-forge-black mb-3">3. How we use your data</h2>
             <ul className="list-disc pl-5 space-y-1">
-              <li>To respond to your enquiry and provide a free proposal</li>
-              <li>To improve our website and services</li>
+              <li>To answer your questions in the chat</li>
+              <li>To reply to you by email if you ask us to</li>
+              <li>To improve our website</li>
               <li>We do not sell or share your data with third parties for marketing</li>
             </ul>
           </section>
@@ -60,7 +63,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-forge-black mb-3">4. Legal basis (UK GDPR)</h2>
             <p>
-              We process your contact form data under <strong>legitimate interests</strong> — specifically, to respond to a business enquiry you initiated. Analytics data is processed only with your <strong>consent</strong>, which you can withdraw at any time by declining cookies.
+              We process chat messages and any email you send us under <strong>legitimate interests</strong>: specifically, to answer a question you chose to ask. Analytics data is processed only with your <strong>consent</strong>, which you can withdraw at any time by declining cookies.
             </p>
           </section>
 
@@ -68,13 +71,13 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-bold text-forge-black mb-3">5. Third-party services</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong>Resend</strong> — used to deliver contact form emails (resend.com privacy policy applies)
+                <strong>Resend</strong>: delivers the emails you choose to send us from the chat, and our confirmation (resend.com privacy policy applies)
               </li>
               <li>
                 <strong>Google Analytics 4</strong> — used for anonymous website analytics (only if you accept cookies)
               </li>
               <li>
-                <strong>Tidio</strong> — AI chatbot widget (tidio.com privacy policy applies)
+                <strong>xAI</strong>: generates the chat assistant&apos;s replies from the messages you type (x.ai privacy policy applies)
               </li>
               <li>
                 <strong>Vercel</strong> — website hosting and serverless functions
@@ -92,7 +95,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-forge-black mb-3">7. Data retention</h2>
             <p>
-              Contact form enquiries are retained for up to 12 months. If you become a client, project data is retained for the duration of our working relationship plus 2 years for legal compliance purposes.
+              Emails you send us from the chat are kept for up to 12 months, then deleted. Chat messages that are not emailed to us are not stored by us.
             </p>
           </section>
 
