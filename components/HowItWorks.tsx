@@ -1,77 +1,58 @@
-import { Search, Code, Rocket, BarChart3, Video } from "lucide-react";
-import Reveal from "@/components/ui/Reveal";
-
 const steps = [
   {
-    icon: Search,
-    num: "01",
-    title: "Research",
-    body: "We look at the job: website, app, backend, or all three.",
+    num: "1",
+    title: "Spec it",
+    body: "Say exactly what should exist, and what shouldn't. Most AI mistakes start with a vague ask.",
   },
   {
-    icon: Code,
-    num: "02",
-    title: "Build",
-    body: "We build the site, the product, or the system — with your brand on it.",
+    num: "2",
+    title: "Plan it",
+    body: "Break the work into steps small enough to check one at a time.",
   },
   {
-    icon: Rocket,
-    num: "03",
-    title: "Go live",
-    body: "Websites go live in 48 hours. Software follows the quoted itinerary.",
+    num: "3",
+    title: "Agents build",
+    body: "AI coding agents write the code, one step at a time.",
   },
   {
-    icon: Video,
-    num: "04",
-    title: "Onboarding call",
-    body: "A call plus a Loom: how to run what we built, not a 40-page handover PDF.",
+    num: "4",
+    title: "Review it",
+    body: "A second agent, and me, read every change before it's allowed near the live app.",
   },
   {
-    icon: BarChart3,
-    num: "05",
-    title: "Keep growing",
-    body: "Optional retainer for hosting, fixes, and small changes. Bigger work is quoted.",
+    num: "5",
+    title: "Test it",
+    body: "Tests and CI run before anything ships. If it isn't checked, it isn't done.",
+  },
+  {
+    num: "6",
+    title: "Add a rule",
+    body: "When something breaks, the fix becomes a rule the agents follow next time.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 honeycomb-bg">
-      <div className="max-w-6xl mx-auto px-5">
-        <Reveal>
-          <div className="text-center mb-16">
-            <p className="text-hive-orange font-semibold text-sm uppercase tracking-wider mb-3">
-              Simple process
-            </p>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-forge-black mb-4">
-              How a job runs
-            </h2>
-            <p className="text-forge-black/50 text-lg max-w-xl mx-auto">
-              Websites in 48 hours. Custom software on a short, named itinerary.
-            </p>
-          </div>
-        </Reveal>
+    <section id="how-it-works" className="scroll-mt-20 bg-surface py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-5">
+        <h2 className="max-w-[20ch] font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+          I set the rules. The agents write the code.
+        </h2>
+        <p className="mt-3 max-w-[38rem] text-muted">
+          The same six steps for every change, from a one-line fix to a whole new app.
+        </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {steps.map(({ icon: Icon, num, title, body }, i) => (
-            <Reveal key={num} delay={i * 100}>
-            <div
-              className="group relative bg-white rounded-2xl p-8 border border-gray-100 hover:border-hive-orange/30 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-            >
-              <span className="absolute top-6 right-6 text-5xl font-extrabold text-gray-100 group-hover:text-hive-orange/10 transition-colors select-none">
+        <ol className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-6">
+          {steps.map(({ num, title, body }) => (
+            <li key={num} className="bg-surface pb-2 pr-6 pt-5 sm:pb-6">
+              <span className="font-display text-4xl font-semibold tabular-nums text-gold" aria-hidden="true">
                 {num}
               </span>
-              <div className="w-11 h-11 rounded-lg bg-hive-orange/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
-                <Icon size={22} className="text-hive-orange" />
-              </div>
-              <h3 className="text-xl font-bold text-forge-black mb-1">
-                {title}
-              </h3>
-              <p className="text-forge-black/50 leading-relaxed">{body}</p>
-            </div>
-            </Reveal>
+              <h3 className="mt-3 font-display text-lg font-medium text-ink">{title}</h3>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{body}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

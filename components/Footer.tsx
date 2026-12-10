@@ -1,35 +1,48 @@
+import { SOCIAL_LINKS } from "@/components/social-links";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
+import BrandMark from "@/components/BrandMark";
+
 export default function Footer() {
   return (
-    <footer className="bg-forge-black py-12">
-      <div className="max-w-6xl mx-auto px-5">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="bg-field border-t border-line py-12">
+      <div className="max-w-7xl mx-auto px-5">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="text-xl font-bold text-white tracking-tight">
-              Hive<span className="text-hive-orange">Forge</span>
+            <span className="flex items-center gap-2.5">
+              <BrandMark className="w-8 h-8" />
+              <span className="text-xl font-medium tracking-tight text-gold">HiveForge</span>
             </span>
-            <p className="text-white/30 text-sm mt-1">
-              Software, web, design and AI.
+            <p className="text-muted text-sm mt-2">
+              Taxi driver building real software with AI agents.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm text-white/40">
-            <a href="#work" className="hover:text-white/70 transition-colors">Work</a>
-            <a href="#pricing" className="hover:text-white/70 transition-colors">Pricing</a>
-            <a href="#contact" className="hover:text-white/70 transition-colors">Contact</a>
-            <a href="tel:+447340499769" className="hover:text-white/70 transition-colors">07340 499769</a>
-            <a href="mailto:adulegrant@hiveforge.co.uk" className="hover:text-white/70 transition-colors">
-              adulegrant@hiveforge.co.uk
-            </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+            <a href="/#products" className="hover:text-gold">Products</a>
+            <a href="/log" className="hover:text-gold">Build log</a>
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-gold"
+              >
+                {s.label}
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/30">
-          <p>© {new Date().getFullYear()} HiveForge. All rights reserved.</p>
+        <div className="border-t border-line mt-8 pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-sm text-faint">
+          <p>© {new Date().getFullYear()} HiveForge, Adule Grant</p>
           <p>
-            Based in Wiltshire, working the South West.{" "}
-            <a href="/privacy" className="underline hover:text-white/50">
-              Privacy Policy
-            </a>
+            Built in Wiltshire.{" "}
+            <a href="/log/rss.xml" className="underline hover:text-gold">RSS</a>
+            {" · "}
+            <a href="/privacy" className="underline hover:text-gold">Privacy Policy</a>
+            {" · "}
+            <CookieSettingsButton className="underline hover:text-gold" />
           </p>
         </div>
       </div>

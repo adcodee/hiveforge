@@ -1,113 +1,85 @@
-// app/actions.ts
-'use server';
+"use server";
 
-import { Resend } from 'resend';
+import { headers } from "next/headers";
+import { Resend } from "resend";
+import { clientIpFromHeaders, createLimiter } from "@/lib/rate-limit";
+import { MAX_QUESTION, cleanTranscript, escapeHtml, isValidEmail, transcriptToHtml } from "@/lib/chat-email";
 
-const BUSINESS_TYPES: Record<string, string> = {
-  "sole-trader": "Sole trader",
-  limited: "Limited company",
-  partnership: "Partnership",
-  starting: "Just starting out",
-};
+// "Email this chat to Adule": the one way to reach Adule from the site, used
+// both normally and as the coded fallback when the AI is down.
+//
+// It emails ONLY Adule. The visitor's address goes in Reply-To, and nothing is
+// ever sent to an address a visitor typed. (An automatic confirmation to the
+// visitor was removed: it let anyone make hiveforge.co.uk email strangers,
+// finding HF2-02.) The visitor's confirmation is shown in the chat instead.
 
-const BUDGETS: Record<string, string> = {
-  "under-1k": "Under £1,000",
-  "1k-2.5k": "£1,000 – £2,500",
-  "2.5k-5k": "£2,500 – £5,000",
-  "5k-plus": "£5,000+",
-  monthly: "Monthly plan (from £97/month)",
-};
+const OWNER = "adulegrant@hiveforge.co.uk";
+const FROM = "HiveForge <proposals@hiveforge.co.uk>";
+// Best-effort, per serverless instance. It only protects Adule's own inbox now,
+// since no third party can be emailed.
+const limiter = createLimiter(3, 60 * 60 * 1000); // 3 sends / hour / IP
 
-type Result = { success: true } | { success: false; error: string };
+export type SendResult = { ok: true } | { ok: false; error: string };
 
-function field(formData: FormData, key: string, max = 200): string {
-  const value = formData.get(key);
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
+export async function sendChatMessage(input: {
+  email: string;
+  question: string;
+  transcript: unknown;
+  website?: string; // honeypot: real visitors never see or fill it
+  aiWasDown: boolean;
+}): Promise<SendResult> {
+  // A filled honeypot is a bot. Pretend it worked and send nothing.
+  if (input.website) return { ok: true };
 
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-export async function sendContact(formData: FormData): Promise<Result> {
-  // Honeypot: real people never see this field. Pretend success so bots don't retry.
-  if (field(formData, "website_url")) return { success: true };
-
-  const name = field(formData, "name", 100);
-  const businessName = field(formData, "businessName", 150);
-  const phone = field(formData, "phone", 30);
-  const email = field(formData, "email", 200);
-  const businessType = field(formData, "businessType", 30);
-  const budget = field(formData, "budget", 30);
-  const companyNumber = field(formData, "companyNumber", 10).toUpperCase().replace(/\s/g, "");
-  const currentWebsite = field(formData, "currentWebsite", 200);
-  const message = field(formData, "message", 2000);
-
-  // Server-side checks, so the required fields can't be skipped by bypassing the form.
-  if (!name || !businessName || !message) {
-    return { success: false, error: "Please fill in your name, business name and what you need." };
+  const email = String(input.email ?? "").trim();
+  const question = String(input.question ?? "").trim();
+  if (!isValidEmail(email)) {
+    return { ok: false, error: "That email address doesn't look right." };
   }
-  if (phone.replace(/\D/g, "").length < 10) {
-    return { success: false, error: "Please add a phone number we can call you on." };
+  if (question.length > MAX_QUESTION) {
+    return { ok: false, error: "That message is a bit long. Please keep it under 2,000 characters." };
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { success: false, error: "Please add a valid email address." };
-  }
-  if (!(businessType in BUSINESS_TYPES)) {
-    return { success: false, error: "Please choose your business type." };
-  }
-  if (!(budget in BUDGETS)) {
-    return { success: false, error: "Please choose a budget range." };
+  const transcript = cleanTranscript(input.transcript);
+  if (!question && !transcript.some((t) => t.role === "user")) {
+    return { ok: false, error: "Add a message so Adule knows what you're asking." };
   }
 
-  // Company number only applies to limited companies. UK format: 8 characters, e.g. 12345678 or SC123456.
-  const validCompanyNumber =
-    businessType === "limited" && /^([0-9]{8}|[A-Z]{2}[0-9]{6})$/.test(companyNumber)
-      ? companyNumber
-      : "";
+  const limit = limiter.check(clientIpFromHeaders(await headers()));
+  if (!limit.allowed) {
+    return { ok: false, error: "Too many messages from here. Please try again in an hour." };
+  }
 
-  const companiesHouseLink = validCompanyNumber
-    ? `https://find-and-update.company-information.service.gov.uk/company/${validCompanyNumber}`
-    : `https://find-and-update.company-information.service.gov.uk/search?q=${encodeURIComponent(businessName)}`;
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("sendChatMessage: RESEND_API_KEY is not set");
+    return { ok: false, error: "Email isn't working right now. Please try again later." };
+  }
 
-  const row = (label: string, value: string) =>
-    `<tr><td style="padding:4px 12px 4px 0;color:#666"><strong>${label}</strong></td><td style="padding:4px 0">${value}</td></tr>`;
-
-  const resend = new Resend(process.env.RESEND_API_KEY);
-
+  // Resend reports failures in `error` rather than throwing, so check both.
   try {
-    await resend.emails.send({
-      from: "HiveForge <proposals@hiveforge.co.uk>",
-      to: ["adulegrant@hiveforge.co.uk"],
+    const { error } = await new Resend(apiKey).emails.send({
+      from: FROM,
+      to: [OWNER],
       replyTo: email,
-      subject: `New HiveForge lead: ${businessName} (${BUDGETS[budget]})`,
+      subject: `${input.aiWasDown ? "[AI was down] " : ""}hiveforge.co.uk chat from ${email}`,
       html: `
-        <h2>New lead from hiveforge.co.uk</h2>
-        <table>
-          ${row("Name", escapeHtml(name))}
-          ${row("Business", escapeHtml(businessName))}
-          ${row("Type", BUSINESS_TYPES[businessType])}
-          ${businessType === "limited" ? row("Company no.", validCompanyNumber ? escapeHtml(validCompanyNumber) : (companyNumber ? `${escapeHtml(companyNumber)} (invalid format)` : "Not given")) : ""}
-          ${row("Budget", BUDGETS[budget])}
-          ${row("Phone", escapeHtml(phone))}
-          ${row("Email", escapeHtml(email))}
-          ${row("Website", currentWebsite ? escapeHtml(currentWebsite) : "None given")}
-        </table>
-        <p><strong>What they need:</strong><br>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
-        <p><a href="${companiesHouseLink}">Check on Companies House</a></p>
+        <h2>New message from the hiveforge.co.uk chat</h2>
+        <p><strong>Reply to:</strong> ${escapeHtml(email)}</p>
+        <p><small>The visitor typed this address; it hasn't been verified. Nothing has been sent to it.</small></p>
+        ${input.aiWasDown ? "<p><strong>The AI was unavailable, so this came through the coded fallback.</strong></p>" : ""}
+        <p><strong>Message:</strong><br>${question ? escapeHtml(question).replace(/\n/g, "<br>") : "<em>(none, see chat)</em>"}</p>
         <hr>
-        <p><small>Sent via HiveForge website • ${new Date().toLocaleString("en-GB", { timeZone: "Europe/London" })}</small></p>
+        <h3>Chat</h3>
+        ${transcriptToHtml(transcript)}
+        <hr>
+        <p><small>Sent ${escapeHtml(new Date().toLocaleString("en-GB", { timeZone: "Europe/London" }))}</small></p>
       `,
     });
-
-    return { success: true };
-  } catch (error) {
-    console.error("Resend error:", error);
-    return { success: false, error: "Something went wrong. Try again or email me directly." };
+    if (error) throw new Error(error.name ?? "resend_error");
+  } catch (err) {
+    console.error("sendChatMessage failed:", err instanceof Error ? err.message : "unknown");
+    return { ok: false, error: "That didn't send. Please try again in a few minutes." };
   }
+
+  return { ok: true };
 }
