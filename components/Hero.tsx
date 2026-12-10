@@ -1,40 +1,68 @@
+import Link from "next/link";
+import { getAllPosts } from "@/lib/log";
+import { formatDate, type Cause, type Outcome } from "@/lib/log-shared";
+
+const OUTCOME_LABEL: Record<Outcome, string> = { shipped: "Shipped", broke: "Broke", fixed: "Fixed" };
+const CAUSE_LABEL: Record<Cause, string> = { me: "Mine", ai: "The AI's", both: "Both of us", "n/a": "Nobody (yet)" };
+
 export default function Hero() {
+  const latest = getAllPosts()[0];
+
   return (
     <section className="pt-16">
-      <figure className="w-full overflow-hidden" aria-hidden="true">
-        <img src="/brand/banner-dark.jpg" alt="" className="theme-dark brand-banner" />
-        <img src="/brand/banner-light.jpg" alt="" className="theme-light brand-banner" />
-      </figure>
-
-      <div className="mx-auto max-w-3xl px-5 pb-16 pt-8 md:pb-20 md:pt-10">
-        <h1 className="text-4xl md:text-6xl font-medium leading-[1.05] tracking-tight text-ink">
-          Taxi driver building real software with AI agents.
-        </h1>
-        <p className="mt-6 text-lg md:text-xl text-muted leading-relaxed max-w-xl">
-          I drive a taxi in Wiltshire. The rest of the time I direct AI agents
-          to build the software my trade runs on. This is the log: what shipped,
-          what broke, whether it was me or the AI, and the rule I added so it
-          doesn&apos;t happen twice.
-        </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <a
-            href="/log"
-            className="inline-flex items-center justify-center bg-gold-fill text-gold-ink text-base font-semibold px-6 py-3 hover:opacity-90"
-          >
-            Read the build log
-          </a>
-          <a
-            href="#products"
-            className="inline-flex items-center justify-center border border-line text-ink text-base font-semibold px-6 py-3 hover:border-gold"
-          >
-            See what I&apos;ve built
-          </a>
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-20">
+        <div>
+          <h1 className="font-display text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[5.25rem]">
+            Taxi driver building real software with AI&nbsp;agents.
+          </h1>
+          <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-muted">
+            I drive a taxi in Wiltshire. The rest of the time I direct AI agents to
+            build the software my trade runs on. Every change goes in the log: what
+            shipped, what broke, whose fault it was, and the rule I added so it
+            doesn&apos;t happen twice.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/log"
+              className="inline-flex items-center justify-center bg-gold-fill px-6 py-3 font-semibold text-gold-ink hover:opacity-90"
+            >
+              Read the build log
+            </Link>
+            <a
+              href="#products"
+              className="inline-flex items-center justify-center border border-line px-6 py-3 font-semibold text-ink hover:border-gold"
+            >
+              See what I&apos;ve built
+            </a>
+          </div>
         </div>
-        <ul className="mt-10 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-8">
-          <li>Built from the driver&apos;s seat</li>
-          <li>AI agents write the code</li>
-          <li>Reviewed and tested before it ships</li>
-        </ul>
+
+        {latest && (
+          <Link
+            href={`/log/${latest.slug}`}
+            className="ticket ticket-in group relative block bg-surface p-7 pl-9 sm:p-10 sm:pl-12"
+            aria-label={`Latest log entry: ${latest.title}`}
+          >
+            <span className={`absolute inset-y-0 left-0 w-1.5 bar-${latest.outcome}`} aria-hidden="true" />
+            <p className="text-sm text-faint">
+              Latest entry, <time dateTime={latest.date}>{formatDate(latest.date)}</time>
+            </p>
+            <p className="mt-3 font-display text-3xl font-medium leading-tight text-ink group-hover:text-gold">
+              {latest.title}
+            </p>
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3.5 border-t border-line pt-6 text-base">
+              <dt className="text-faint">Project</dt>
+              <dd className="text-ink">{latest.project}</dd>
+              <dt className="text-faint">Outcome</dt>
+              <dd className="text-ink">{OUTCOME_LABEL[latest.outcome]}</dd>
+              <dt className="text-faint">Whose fault</dt>
+              <dd className="text-ink">{CAUSE_LABEL[latest.cause]}</dd>
+              <dt className="text-faint">Rule added</dt>
+              <dd className="text-ink">{latest.rule}</dd>
+            </dl>
+            <p className="mt-7 text-sm font-semibold text-gold">Read this entry</p>
+          </Link>
+        )}
       </div>
     </section>
   );

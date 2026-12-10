@@ -40,7 +40,7 @@ export default function LogList({ posts }: { posts: LogPost[] }) {
           ))}
         </div>
       )}
-      <div className={`grid gap-4 ${shown.length > 1 ? "md:grid-cols-2" : ""}`}>
+      <div className="border-t border-line">
         {shown.map((post) => (
           <LogCard key={post.slug} post={post} />
         ))}

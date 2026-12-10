@@ -21,7 +21,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-outfit)", "sans-serif"],
-        body: ["var(--font-outfit)", "sans-serif"],
+        body: ["var(--font-atkinson)", "sans-serif"],
       },
     },
   },

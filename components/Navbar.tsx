@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-field/90 backdrop-blur-md border-b border-line">
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 py-3">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 px-5 py-3">
         <a href="/" className="flex items-center gap-2.5 min-w-0">
           <BrandMark />
           <span className="text-xl font-medium tracking-tight text-gold">HiveForge</span>

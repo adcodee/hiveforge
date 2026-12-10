@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Outfit } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 import { SOCIAL_LINKS } from "@/components/social-links";
 
-// Self-hosted via next/font. Outfit matches the geometric wordmark on the banner.
+// Self-hosted via next/font. Outfit matches the geometric wordmark; used for headings.
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
+  display: "swap",
+});
+
+// Body and data: built to be read at a glance, with figures that line up.
+const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  variable: "--font-atkinson",
   display: "swap",
 });
 
@@ -78,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`scroll-smooth ${outfit.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={`scroll-smooth ${outfit.variable} ${atkinson.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script

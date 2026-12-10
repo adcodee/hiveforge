@@ -24,8 +24,8 @@ export default function LogIndex() {
     <main>
       <Navbar />
       <section className="min-h-screen bg-field pb-20 pt-28">
-        <div className="mx-auto max-w-3xl px-5">
-          <h1 className="font-display text-4xl font-medium tracking-tight text-ink md:text-5xl">
+        <div className="mx-auto max-w-7xl px-5">
+          <h1 className="font-display text-4xl font-semibold tracking-[-0.02em] text-ink md:text-6xl">
             What shipped. What broke. Whose fault.
           </h1>
           <p className="mb-10 mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
