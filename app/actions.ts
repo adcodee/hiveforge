@@ -3,48 +3,23 @@
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { clientIpFromHeaders, createLimiter } from "@/lib/rate-limit";
+import { MAX_QUESTION, cleanTranscript, escapeHtml, isValidEmail, transcriptToHtml } from "@/lib/chat-email";
 
 // "Email this chat to Adule": the one way to reach Adule from the site, used
 // both normally and as the coded fallback when the AI is down.
 //
-// The acknowledgement goes to an address the visitor typed, so it is a fixed
-// text with nothing user-supplied in it, and sends are capped per IP. That
-// keeps the form from being used to send spam to third parties.
+// It emails ONLY Adule. The visitor's address goes in Reply-To, and nothing is
+// ever sent to an address a visitor typed. (An automatic confirmation to the
+// visitor was removed: it let anyone make hiveforge.co.uk email strangers,
+// finding HF2-02.) The visitor's confirmation is shown in the chat instead.
 
 const OWNER = "adulegrant@hiveforge.co.uk";
 const FROM = "HiveForge <proposals@hiveforge.co.uk>";
+// Best-effort, per serverless instance. It only protects Adule's own inbox now,
+// since no third party can be emailed.
 const limiter = createLimiter(3, 60 * 60 * 1000); // 3 sends / hour / IP
 
-const MAX_EMAIL = 254;
-const MAX_QUESTION = 2000;
-const MAX_TRANSCRIPT_TURNS = 30;
-const MAX_TURN_CHARS = 1000;
-const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
-
 export type SendResult = { ok: true } | { ok: false; error: string };
-
-type Turn = { role: "user" | "assistant"; content: string };
-
-function esc(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function cleanTranscript(raw: unknown): Turn[] {
-  if (!Array.isArray(raw)) return [];
-  const out: Turn[] = [];
-  for (const t of raw.slice(-MAX_TRANSCRIPT_TURNS)) {
-    if (!t || typeof t !== "object") continue;
-    const { role, content } = t as { role?: unknown; content?: unknown };
-    if ((role !== "user" && role !== "assistant") || typeof content !== "string") continue;
-    out.push({ role, content: content.slice(0, MAX_TURN_CHARS) });
-  }
-  return out;
-}
 
 export async function sendChatMessage(input: {
   email: string;
@@ -58,7 +33,7 @@ export async function sendChatMessage(input: {
 
   const email = String(input.email ?? "").trim();
   const question = String(input.question ?? "").trim();
-  if (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email)) {
+  if (!isValidEmail(email)) {
     return { ok: false, error: "That email address doesn't look right." };
   }
   if (question.length > MAX_QUESTION) {
@@ -79,57 +54,31 @@ export async function sendChatMessage(input: {
     console.error("sendChatMessage: RESEND_API_KEY is not set");
     return { ok: false, error: "Email isn't working right now. Please try again later." };
   }
-  const resend = new Resend(apiKey);
-
-  const transcriptHtml = transcript.length
-    ? transcript
-        .map(
-          (t) =>
-            `<p style="margin:0 0 8px"><strong>${t.role === "user" ? "Visitor" : "AI"}:</strong> ${esc(t.content).replace(/\n/g, "<br>")}</p>`,
-        )
-        .join("")
-    : "<p><em>No chat before this message.</em></p>";
 
   // Resend reports failures in `error` rather than throwing, so check both.
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await new Resend(apiKey).emails.send({
       from: FROM,
       to: [OWNER],
       replyTo: email,
       subject: `${input.aiWasDown ? "[AI was down] " : ""}hiveforge.co.uk chat from ${email}`,
       html: `
         <h2>New message from the hiveforge.co.uk chat</h2>
-        <p><strong>Reply to:</strong> ${esc(email)}</p>
+        <p><strong>Reply to:</strong> ${escapeHtml(email)}</p>
+        <p><small>The visitor typed this address; it hasn't been verified. Nothing has been sent to it.</small></p>
         ${input.aiWasDown ? "<p><strong>The AI was unavailable, so this came through the coded fallback.</strong></p>" : ""}
-        <p><strong>Message:</strong><br>${question ? esc(question).replace(/\n/g, "<br>") : "<em>(none, see chat)</em>"}</p>
+        <p><strong>Message:</strong><br>${question ? escapeHtml(question).replace(/\n/g, "<br>") : "<em>(none, see chat)</em>"}</p>
         <hr>
         <h3>Chat</h3>
-        ${transcriptHtml}
+        ${transcriptToHtml(transcript)}
         <hr>
-        <p><small>Sent ${esc(new Date().toLocaleString("en-GB", { timeZone: "Europe/London" }))}</small></p>
+        <p><small>Sent ${escapeHtml(new Date().toLocaleString("en-GB", { timeZone: "Europe/London" }))}</small></p>
       `,
     });
     if (error) throw new Error(error.name ?? "resend_error");
   } catch (err) {
-    console.error("sendChatMessage owner email failed:", err instanceof Error ? err.message : "unknown");
+    console.error("sendChatMessage failed:", err instanceof Error ? err.message : "unknown");
     return { ok: false, error: "That didn't send. Please try again in a few minutes." };
-  }
-
-  // Acknowledgement: fixed wording only. A failure here doesn't fail the send,
-  // because Adule already has the message.
-  try {
-    await resend.emails.send({
-      from: FROM,
-      to: [email],
-      subject: "Got your message, HiveForge",
-      text:
-        "Thanks for getting in touch through hiveforge.co.uk.\n\n" +
-        "Adule has your message and will reply to this address by email. He builds around a full-time driving job, so it may take a day or two.\n\n" +
-        "If you didn't send a message on hiveforge.co.uk, you can ignore this email.\n\n" +
-        "HiveForge\nhttps://hiveforge.co.uk",
-    });
-  } catch (err) {
-    console.error("sendChatMessage acknowledgement failed:", err instanceof Error ? err.message : "unknown");
   }
 
   return { ok: true };

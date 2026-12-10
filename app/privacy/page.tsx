@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-forge-black mb-3">1. Who we are</h2>
             <p>
-              HiveForge is a trading name operated by Adule Grant, providing software, web development, design and AI services. Our website address is{" "}
+              HiveForge is the name Adule Grant, a sole trader in Wiltshire, UK, uses for the software he builds and the build log on this site. Our website address is{" "}
               <a href="https://hiveforge.co.uk" className="text-hive-orange hover:underline">
                 hiveforge.co.uk
               </a>
@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
                 The messages you type are sent to an AI service (xAI) to generate a reply. We do not store chat messages on our own systems.
               </li>
               <li>
-                If you choose &ldquo;Email this chat to Adule&rdquo;, we collect your email address, your message and the chat so far, and email them to Adule. We also send one confirmation email to the address you gave.
+                If you choose &ldquo;Email this chat to Adule&rdquo;, we collect your email address, your message and the chat so far, and email them to Adule. We don&apos;t send anything to the address you give until Adule replies to you personally.
               </li>
             </ul>
             <p className="mt-3">
@@ -71,7 +71,7 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-bold text-forge-black mb-3">5. Third-party services</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong>Resend</strong>: delivers the emails you choose to send us from the chat, and our confirmation (resend.com privacy policy applies)
+                <strong>Resend</strong>: delivers the emails you choose to send us from the chat (resend.com privacy policy applies)
               </li>
               <li>
                 <strong>Google Analytics 4</strong> — used for anonymous website analytics (only if you accept cookies)
@@ -83,12 +83,19 @@ export default function PrivacyPolicy() {
                 <strong>Vercel</strong> — website hosting and serverless functions
               </li>
             </ul>
+            <p className="mt-3">
+              <strong>International transfers.</strong> xAI, Resend, Google and Vercel are based in the
+              United States, so chat messages, emails you send us, and (only if you accept cookies)
+              analytics data are processed outside the UK. These providers protect such transfers
+              under the UK International Data Transfer Addendum or Standard Contractual Clauses, or
+              the UK–US data bridge where the provider is certified under it.
+            </p>
           </section>
 
           <section>
             <h2 className="text-xl font-bold text-forge-black mb-3">6. Cookies</h2>
             <p>
-              We use cookies for website analytics (Google Analytics 4). You can accept or decline cookies when you first visit our site. Declining cookies means no analytics data is collected. You can change your preference at any time by clearing your browser cookies.
+              We use cookies only for website analytics (Google Analytics 4), and only if you choose to accept them. Until you accept, the analytics script isn't loaded at all and no analytics cookies are set. You can change your choice at any time with the &ldquo;Cookie settings&rdquo; link at the bottom of every page; declining after accepting removes the analytics cookies. We store your choice in your browser&apos;s local storage so we don&apos;t ask on every visit.
             </p>
           </section>
 

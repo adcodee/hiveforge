@@ -7,10 +7,15 @@ import { sendChatMessage } from "@/app/actions";
 interface Message {
   role: "user" | "assistant";
   content: string;
+  // Notes the widget shows itself (greeting, offline reply, "sent"). They are
+  // never sent to the AI, because the server only accepts the exact history it
+  // signed.
+  local?: boolean;
 }
 
 const GREETING: Message = {
   role: "assistant",
+  local: true,
   content:
     "Hi, I'm the AI on this site, set up by Adule. Ask me about Patch Access, Brass, Lang, how he builds with AI agents, or the build log.",
 };
@@ -19,8 +24,16 @@ const GREETING: Message = {
 // not generated, so it works even when the AI is completely down.
 const FALLBACK: Message = {
   role: "assistant",
+  local: true,
   content:
     "I'm offline right now. Leave your email and your question below, and Adule will reply by email.",
+};
+
+const TOO_LONG: Message = {
+  role: "assistant",
+  local: true,
+  content:
+    "This chat has reached its length limit. If you'd like to keep talking, email this chat to Adule below.",
 };
 
 type EmailState = "closed" | "open" | "sending" | "sent";
@@ -31,6 +44,8 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [aiDown, setAiDown] = useState(false);
+  // Signature for the conversation so far, issued by /api/chat.
+  const [sig, setSig] = useState<string | null>(null);
 
   const [emailState, setEmailState] = useState<EmailState>("closed");
   const [email, setEmail] = useState("");
@@ -54,9 +69,9 @@ export default function ChatWidget() {
     }
   }, [messages, open, emailState]);
 
-  const goOffline = (next: Message[], lastQuestion: string) => {
+  const goOffline = (next: Message[], lastQuestion: string, note: Message = FALLBACK) => {
     setAiDown(true);
-    setMessages([...next, FALLBACK]);
+    setMessages([...next, note]);
     setNote((n) => n || lastQuestion);
     setEmailState((s) => (s === "sent" ? s : "open"));
   };
@@ -81,13 +96,23 @@ export default function ChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // The greeting is UI, not conversation; don't send it to the model.
-        body: JSON.stringify({ messages: next.filter((m) => m !== GREETING) }),
+        body: JSON.stringify({
+          messages: next.filter((m) => !m.local).map(({ role, content }) => ({ role, content })),
+          sig,
+        }),
       });
-      const data = (await res.json().catch(() => null)) as { reply?: string | null; fallback?: boolean } | null;
-      if (!data || data.fallback || !data.reply) {
+      const data = (await res.json().catch(() => null)) as {
+        reply?: string | null;
+        sig?: string | null;
+        fallback?: boolean;
+      } | null;
+      if (res.status === 400 || res.status === 409) {
+        // Too long, or the history no longer matches what the server signed.
+        goOffline(next, text, TOO_LONG);
+      } else if (!data || data.fallback || !data.reply) {
         goOffline(next, text);
       } else {
+        setSig(data.sig ?? null);
         setMessages([...next, { role: "assistant", content: data.reply }]);
       }
     } catch {
@@ -104,7 +129,7 @@ export default function ChatWidget() {
     const result = await sendChatMessage({
       email,
       question: note,
-      transcript: messages.filter((m) => m !== GREETING && m !== FALLBACK),
+      transcript: messages.filter((m) => !m.local).map(({ role, content }) => ({ role, content })),
       website: honeypot,
       aiWasDown: aiDown,
     }).catch(() => ({ ok: false as const, error: "That didn't send. Please try again in a few minutes." }));
@@ -114,7 +139,8 @@ export default function ChatWidget() {
         ...m,
         {
           role: "assistant",
-          content: `Sent. Adule will reply to ${email} by email. A confirmation is on its way to you too.`,
+          local: true,
+          content: `Sent. Adule has your message and will reply to ${email} by email, usually within a day or two.`,
         },
       ]);
     } else {

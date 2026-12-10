@@ -54,10 +54,30 @@ them when a product's status changes**, and update `components/Products.tsx` too
   real spending ceiling is the monthly cap in the xAI console.
 - If the AI can't answer (no key, timeout, error, rate limit), the widget shows
   a coded offline reply and an email form instead.
-- "Email this chat to Adule" (`app/actions.ts`) sends the chat to
-  adulegrant@hiveforge.co.uk with reply-to set to the visitor, plus a fixed-text
-  confirmation to the visitor. It's capped at 3 per hour per IP, has a
-  honeypot, and escapes all user text in the email HTML.
+- Conversations are **signed**: the server signs the history it returns
+  (`lib/chat-signature.ts`) and refuses any history it didn't sign, so a
+  caller can't invent earlier AI replies to talk the bot out of its rules.
+  The key is `CHAT_SIGNING_SECRET`, or one derived from `XAI_API_KEY`.
+- "Email this chat to Adule" (`app/actions.ts`) emails **only Adule**, with
+  reply-to set to the visitor. Nothing is ever sent to an address a visitor
+  typed; the visitor's confirmation is shown in the chat. Capped at 3 per hour
+  per IP, with a honeypot, and all user text in the email HTML is escaped.
+
+## Analytics and cookies
+
+Google Analytics (`components/Analytics.tsx`) loads **only after the visitor
+clicks Accept** on the cookie banner. Before that, and after Decline, no GA
+script or cookie. "Cookie settings" in the footer reopens the banner, and
+declining after accepting clears the GA cookies and reloads the page.
+
+## Tests
+
+```bash
+npm test           # unit tests (node:test via tsx)
+```
+
+CI (`.github/workflows/ci.yml`) runs the tests and `npm run build` on every
+push and pull request.
 
 ## Environment variables (Vercel)
 
@@ -65,6 +85,7 @@ them when a product's status changes**, and update `components/Products.tsx` too
 |---|---|
 | `XAI_API_KEY` | Chat replies. Without it, the chat runs in email-fallback mode. |
 | `XAI_MODEL` | Optional; defaults to `grok-3`. |
+| `CHAT_SIGNING_SECRET` | Optional; signs chat history. Defaults to a key derived from `XAI_API_KEY`. |
 | `RESEND_API_KEY` | Chat emails. The `hiveforge.co.uk` domain must be verified in Resend. |
 | `NEXT_PUBLIC_GA_ID` | Optional Google Analytics 4 (only after cookie consent). |
 
@@ -74,6 +95,7 @@ them when a product's status changes**, and update `components/Products.tsx` too
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # type-checks and validates every log post
+npm test           # unit tests
 ```
 
 With no `.env.local`, the site runs fully and the chat goes straight to its

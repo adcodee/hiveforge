@@ -1,4 +1,5 @@
 import { SOCIAL_LINKS } from "@/components/social-links";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -38,6 +39,8 @@ export default function Footer() {
             <a href="/log/rss.xml" className="underline hover:text-white/50">RSS</a>
             {" · "}
             <a href="/privacy" className="underline hover:text-white/50">Privacy Policy</a>
+            {" · "}
+            <CookieSettingsButton className="underline hover:text-white/50" />
           </p>
         </div>
       </div>

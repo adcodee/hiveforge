@@ -26,8 +26,8 @@ function str(file: string, data: Record<string, unknown>, key: string): string {
   return v.trim();
 }
 
-function parse(file: string): LogPost {
-  const raw = fs.readFileSync(path.join(LOG_DIR, file), "utf8");
+/** Validate one post's source. Exported so tests can check the rules without files. */
+export function parsePostSource(file: string, raw: string): LogPost {
   const { data, content } = matter(raw);
 
   const date = str(file, data, "date");
@@ -77,7 +77,7 @@ export function getAllPosts(): LogPost[] {
   const posts = fs
     .readdirSync(LOG_DIR)
     .filter((f) => f.endsWith(".md"))
-    .map(parse)
+    .map((f) => parsePostSource(f, fs.readFileSync(path.join(LOG_DIR, f), "utf8")))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug < b.slug ? 1 : -1));
   cache = posts;
   return posts;
