@@ -28,8 +28,6 @@ This was the day the app grew up. Multi-tenant. Real accounts. A proper name: it
 
 Going from one user to many means walls between accounts, and tests that prove the walls hold.
 
-Those isolation tests passed even when the read they were testing had failed. A test that passes whatever happens proves nothing.
+Those isolation tests passed even when the read they were testing had failed.
 
 That suite was then made to fail on purpose, to prove it could.
-
-**Whose fault.** Both of us. The AI wrote tests that could not fail. I took a row of green ticks as proof.

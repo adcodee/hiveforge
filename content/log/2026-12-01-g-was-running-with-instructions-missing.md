@@ -31,5 +31,3 @@ G's character and rules went first, and G started making reminder calls nobody h
 G was then reworked to run well on a small local model, with a benchmark that scores what G actually did, not how it sounded.
 
 **The test that blamed G for the test's own bug.** That benchmark reported that G couldn't find the day's task list. G could. The test was reading a folder it had already deleted. Graded high "for the evidence": it never touched G, but its results were what the rework was being judged on.
-
-**Whose fault.** The AI's, both times. I'd have believed the benchmark.

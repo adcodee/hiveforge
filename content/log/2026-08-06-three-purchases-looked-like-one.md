@@ -31,5 +31,3 @@ The first full load of my own bank history failed, and the cause was real life, 
 Fixed so that loading the same statement twice changes nothing.
 
 That one check, "run it again and the count must not move", has been reused on everything since.
-
-**Whose fault.** Both of us. The AI built a reader that assumed no two purchases are ever the same. I hadn't told it that mine sometimes are.

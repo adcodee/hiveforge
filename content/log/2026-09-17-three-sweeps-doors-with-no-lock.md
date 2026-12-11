@@ -29,7 +29,3 @@ September had three separate sweeps of the platform, and each one found doors wi
 An outside pass in early October found more, all confirmed against the code and fixed test-first. A review of the whole branch then found further instances of the same patterns.
 
 I won't describe how to reproduce any of them.
-
-One sweep is not a sweep. Each pass found what the one before had missed.
-
-**Whose fault.** Both of us. The AI built features that worked. I asked for features, not for locks.

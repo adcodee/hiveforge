@@ -35,5 +35,3 @@ No single task owned any of it. Every one sat in the gap between two tasks that 
 The next day's work found more of the same kind: a buffer figure stuck on a stale balance, and the nightly digest telling me to export the exact file that would duplicate the feed.
 
 All of this was found before the feed had touched a real bank.
-
-**Whose fault.** Both of us. The AI built each task to its brief. I had split the work so that nobody owned the joins.

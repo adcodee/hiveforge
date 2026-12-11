@@ -31,5 +31,3 @@ The phone kept its own copy of the tax maths, and its figure could come out diff
 The fix was to stop duplicating the calculation. The website became the service the phone calls, and the app's copy of the tax code was deleted.
 
 Tax and dashboard figures are now calculated once on the server and served to both.
-
-**Whose fault.** Both of us. I asked for a phone app quickly, and the quick way was a second copy of the sums.

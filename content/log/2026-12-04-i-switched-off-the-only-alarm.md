@@ -30,4 +30,4 @@ New customer bookings had only ever been announced there, and it was also where 
 
 Both were put right quickly. New bookings now reach me in the staff app as push notifications, on iPhone and Android, and the invoices can be pulled up inside the app.
 
-**Whose fault.** Mine. I switched it off without a list of what depended on it.
+**Whose fault.** Mine.

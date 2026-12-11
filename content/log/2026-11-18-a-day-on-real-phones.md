@@ -31,5 +31,3 @@ The job history screen broke once the real list of jobs grew long enough.
 The parser for booking texts needed real messages to learn that people write "18.45", misspell weekdays and say "for tomorrow".
 
 A test run on real phones on 18 November produced one large pull request of fixes on its own.
-
-**Whose fault.** Both of us. The tests were written against tidy, small data. The job isn't tidy or small.

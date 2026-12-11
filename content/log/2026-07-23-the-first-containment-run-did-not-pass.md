@@ -28,12 +28,10 @@ It started as a local companion. Something that could talk on the desktop, remem
 
 The constraint was the same throughout. Local-first. No model where plain code will do. Outside actions only behind an explicit grant. Secrets never reach the model. The model proposes; a layer that is not a model enforces.
 
-A rule like that is only worth something if you try to break it. So there is a containment lab: sealed-off scenarios that push on the real boundaries and come back PASS or ESCAPE.
+There is a containment lab: sealed-off scenarios that push on the real boundaries and come back PASS or ESCAPE.
 
 The first run of all ten, on 23 July, did not pass. One scenario failed and one crashed.
 
 Ten of ten on every recorded run since. The lab never touches my real notes.
 
 It doesn't get run as often as it should.
-
-**Whose fault.** Both of us.

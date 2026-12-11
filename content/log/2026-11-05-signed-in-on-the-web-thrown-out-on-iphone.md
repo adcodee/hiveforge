@@ -31,5 +31,3 @@ Native packaging had its own version of the same cycle. Build workflows, signing
 First Android builds failed because the build file pointed at a folder that only exists on my own machine. First iOS builds failed on missing schemes or wrong flags.
 
 Each one got root-caused, fixed in the repo, then proven by an actual signed build that reached a device.
-
-**Whose fault.** Both of us.

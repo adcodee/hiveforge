@@ -29,5 +29,3 @@ Nothing in the app had changed for five weeks.
 The build machine had moved to a newer version of Apple's tools, and the next two builds crashed on opening. One of those two was also built from the wrong branch by mistake.
 
 Fixed in the third.
-
-**Whose fault.** Both of us. The world moved under the app and neither of us was watching for it. The wrong branch was a plain mistake.

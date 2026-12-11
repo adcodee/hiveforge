@@ -7,9 +7,9 @@ outcome: shipped
 cause: n/a
 rule: "Put a copy somewhere else before you move the machine."
 social:
-  x: "My taxi booking system started as a tool for my own job. Its first commits are files I uploaded by hand, one at a time. I was moving my computer to a new operating system and wanted a backup. That move went smoothly. A later one didn't."
+  x: "My taxi booking system started as a tool for my own job. Its first commits are files I uploaded by hand, one at a time. I was moving my computer to a new operating system and wanted a backup. That move went smoothly."
   linkedin: |
-    My taxi booking system started as a tool for my own job. Its first commits are files I uploaded by hand, one at a time. I was moving my computer to a new operating system and wanted a backup. That move went smoothly. A later one didn't.
+    My taxi booking system started as a tool for my own job. Its first commits are files I uploaded by hand, one at a time. I was moving my computer to a new operating system and wanted a backup. That move went smoothly.
 
     The rule I added so it doesn't happen twice: Put a copy somewhere else before you move the machine.
 

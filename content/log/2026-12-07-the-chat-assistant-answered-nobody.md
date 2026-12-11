@@ -29,5 +29,3 @@ The website's chat assistant answered nobody.
 A setting was missing on the host. Found on 7 December, in a test session on production. For however long it had been like that, it looked fine from where I sat.
 
 It is fixed and live.
-
-**Whose fault.** Both of us. Nobody had checked the live server.
