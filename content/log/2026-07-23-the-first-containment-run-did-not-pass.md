@@ -28,7 +28,7 @@ social:
 
 Nexus is my own AI workshop: a team of AI agents with one job each, on my own machine, that asks before it acts.
 
-It started as a local companion. Something that could talk on the desktop, remember my notes, and report what had actually happened instead of inventing it. I called it G, and it is still the local assistant at the heart of Nexus.
+By July, Nexus had become G: a local companion that could talk on the desktop, remember my notes, and report what had actually happened instead of inventing it. It is still the local assistant at the heart of Nexus.
 
 The constraint was the same throughout. Local-first. No model where plain code will do. Outside actions only behind an explicit grant. Secrets never reach the model. The model proposes; a layer that is not a model enforces.
 
