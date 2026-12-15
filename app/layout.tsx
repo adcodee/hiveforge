@@ -1,34 +1,36 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
-import Script from "next/script";
+import { Atkinson_Hyperlegible_Next, Outfit } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
+import { SOCIAL_LINKS } from "@/components/social-links";
 
-// Self-hosted via next/font instead of a CSS @import from
-// fonts.googleapis.com - the @import was render-blocking and added an
-// avoidable network round-trip on a site whose whole pitch is page speed.
-const dmSans = DM_Sans({
+// Self-hosted via next/font. Outfit matches the geometric wordmark; used for headings.
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-outfit",
   display: "swap",
 });
 
+// Body and data: built to be read at a glance, with figures that line up.
+const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  variable: "--font-atkinson",
+  display: "swap",
+});
+
+const themeScript = `(function(){try{var s=localStorage.getItem("hf-theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
+
+const TITLE = "HiveForge — taxi driver building real software with AI agents";
+const DESCRIPTION =
+  "Adule Grant drives a taxi in Wiltshire and builds software by directing AI agents: Patch Access, Brass, Lang and more. The honest build log: what shipped, what broke, whose fault.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hiveforge.co.uk"),
-  title: "HiveForge — Software, web, design and AI",
-  description:
-    "HiveForge is a South West UK software, web development, design and AI agency. Websites, custom apps and backend systems. Live example: Patch Access.",
-  keywords: [
-    "software agency South West UK",
-    "web development Wiltshire",
-    "web design Salisbury",
-    "AI agency Wiltshire",
-    "custom app development South West",
-    "HiveForge",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "HiveForge — Software, web, design and AI",
-    description:
-      "Websites, custom software and AI, built by HiveForge. See Patch Access live.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     locale: "en_GB",
     url: "https://hiveforge.co.uk",
@@ -36,44 +38,45 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HiveForge — Software, web, design and AI",
-    description:
-      "Websites, custom software and AI, built by HiveForge. See Patch Access live.",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/log/rss.xml" },
   },
   robots: { index: true, follow: true },
   // app/icon.png + app/apple-icon.png (Next.js file convention) generate the
-  // right <link> tags automatically - the old manual entry pointed straight
-  // at the raw 2000x2000, 1.3MB source logo as the favicon.
+  // right <link> tags automatically.
 };
 
-/* ---------- JSON-LD structured data for Local Business ----------
-   South West UK is the real target market (per agency brief); "United
-   Kingdom" as areaServed was too broad to carry any local-search weight -
-   Google's local ranking signals discount country-level scope almost
-   entirely. Town list matches the original brief's Phase 4 priority order,
-   still true after the broader software/web/design/AI service pivot -
-   the pivot changed WHAT HiveForge sells, not WHERE. */
+/* ---------- JSON-LD ----------
+   HiveForge is a sole trade and a build log, not a local agency, so this
+   describes the person and the brand rather than a ProfessionalService with a
+   service area and phone number. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "HiveForge",
-  description:
-    "Software, web development, design and AI. Websites, custom apps and backend systems.",
-  url: "https://hiveforge.co.uk",
-  areaServed: [
-    { "@type": "City", name: "Salisbury" },
-    { "@type": "City", name: "Warminster" },
-    { "@type": "City", name: "Trowbridge" },
-    { "@type": "City", name: "Bath" },
-    { "@type": "City", name: "Andover" },
-    { "@type": "City", name: "Amesbury" },
-    { "@type": "City", name: "Devizes" },
-    { "@type": "AdministrativeArea", name: "Wiltshire" },
-    { "@type": "AdministrativeArea", name: "South West England" },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://hiveforge.co.uk/#adule",
+      name: "Adule Grant",
+      jobTitle: "Founder and developer, HiveForge",
+      url: "https://hiveforge.co.uk",
+      homeLocation: { "@type": "AdministrativeArea", name: "Wiltshire, England" },
+      sameAs: SOCIAL_LINKS.map((s) => s.href),
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hiveforge.co.uk/#hiveforge",
+      name: "HiveForge",
+      url: "https://hiveforge.co.uk",
+      logo: "https://hiveforge.co.uk/brand/mark-dark.jpg",
+      founder: { "@id": "https://hiveforge.co.uk/#adule" },
+      foundingDate: "2026-04",
+      sameAs: ["https://www.facebook.com/HiveForgeUK"],
+    },
   ],
-  founder: { "@type": "Person", name: "Adule" },
-  priceRange: "££",
-  serviceType: ["Software Development", "Web Design", "AI"],
 };
 
 export default function RootLayout({
@@ -82,31 +85,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`scroll-smooth ${dmSans.variable}`}>
+    <html lang="en-GB" className={`scroll-smooth ${outfit.variable} ${atkinson.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-white antialiased font-body">
+      <body className="bg-field text-ink antialiased font-body">
         {children}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { anonymize_ip: true });
-              `}
-            </Script>
-          </>
-        )}
+        <Analytics />
       </body>
     </html>
   );

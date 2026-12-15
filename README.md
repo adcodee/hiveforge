@@ -1,128 +1,102 @@
-# HiveForge — Agency Website
+# HiveForge — hiveforge.co.uk
 
-## Executive Strategy Summary
+The build log and project site of Adule Grant: a Wiltshire taxi driver building
+real software with AI agents. HiveForge is the name everything sits under.
 
-**Goal:** Convert people who need software, websites, design or AI into HiveForge clients. Proof is Patch Access, not invented quotes.
+**What the site is:** products (Patch Access, Brass, Lang, G/Roundtable) with
+honest status, plus an honest build log: what shipped, what broke, whose fault,
+and the rule added so it doesn't happen twice. **What it isn't:** an agency
+sales page. There are no prices, no lead form and no phone number.
 
-**Why this design converts:**
+Stack: Next.js 15 (App Router) · Tailwind 3 · Vercel · xAI (chat) · Resend (email).
 
-1. **Instant credibility** — The site itself IS the proof. Trades owners see a fast, mobile-first, professional site and think "I want this for my business."
-2. **Objection elimination** — Transparent pricing on the page (websites and operator software), transparent process, real live work instead of testimonials.
-3. **Urgency without hype** — "48 hours" is the recurring anchor. Every CTA reinforces speed and simplicity.
-4. **Mobile-first psychology** — Trades owners browse on phones between jobs. The floating call button, emergency CTA patterns, and thumb-friendly layout match their real usage.
-5. **Hive + Forge brand story** — Memorable metaphor that positions AI as instinctive (not scary) and output as crafted (not cheap).
-6. **Multiple conversion paths** — Hero CTA, floating button, inline form, pricing CTAs, "Reply YES" close. Every scroll depth has an exit to conversion.
+## Writing a build-log post
 
----
+1. Add `content/log/YYYY-MM-DD-short-slug.md`:
 
-## Folder Structure
+   ```markdown
+   ---
+   title: "What happened, in a few words"
+   date: 2026-12-10
+   summary: "One or two sentences for cards, RSS and link previews."
+   project: Patch Access          # groups posts on /log
+   outcome: broke                 # shipped | broke | fixed
+   cause: both                    # me | ai | both | n/a
+   rule: "The rule I added so it doesn't happen twice."
+   social:
+     x: "Max 256 characters (room is kept for the link)."
+     linkedin: |
+       Longer LinkedIn version.
+     instagram: |
+       Caption plus #hashtags.
+     facebook: |
+       Facebook version.
+   ---
 
-```
-hiveforge/
-├── app/
-│   ├── globals.css          # Tailwind + custom styles, honeycomb bg, animations
-│   ├── layout.tsx           # Root layout, SEO metadata, JSON-LD schema
-│   └── page.tsx             # Main page composing all sections
-├── components/
-│   ├── Navbar.tsx           # Fixed nav with mobile menu
-│   ├── Hero.tsx             # Main headline, CTAs, trust pills
-│   ├── BrandStory.tsx       # Hive + Forge methodology cards
-│   ├── HowItWorks.tsx       # 4-step AI process breakdown
-│   ├── Results.tsx          # Stats grid (jobs/month, speed, etc.)
-│   ├── Pricing.tsx          # 3-tier comparison (Core, Growth, Full)
-│   ├── Work.tsx             # Patch Access live example (no fake testimonials)
-│   ├── ContactForm.tsx      # Lead capture form with "Reply YES" CTA
-│   ├── Footer.tsx           # Footer with links and local areas
-│   └── FloatingCTA.tsx      # Fixed floating call button
-├── public/                  # Static assets (logo, images)
-├── next.config.ts
-├── tailwind.config.ts
-├── tsconfig.json
-├── postcss.config.js
-├── package.json
-└── README.md
-```
+   The full post, in Markdown.
+   ```
 
----
+2. `npm run build`. A missing field, an unknown `outcome`/`cause` or an X
+   text that's too long **fails the build** with the file name and the problem.
+3. Push to `main`. Vercel publishes it to the home page, `/log`, `/log/<slug>`,
+   the RSS feed (`/log/rss.xml`) and the sitemap.
+4. `npm run social -- <slug>` prints each platform's text with the post link
+   and character counts, ready to paste. `npm run social` lists the slugs.
 
-## Deployment Instructions
+## Chat
 
-### 1. Push to GitHub
+`/api/chat` uses xAI (Grok). Its instructions (`SYSTEM_PROMPT` in
+`app/api/chat/route.ts`) hold the product facts and their status, so **update
+them when a product's status changes**, and update `components/Products.tsx` too.
+
+- Rate limit: 20 requests per 10 minutes per IP (`lib/rate-limit.ts`, ported
+  from Lang). It applies per serverless instance, so it's best-effort. The
+  real spending ceiling is the monthly cap in the xAI console.
+- If the AI can't answer (no key, timeout, error, rate limit), the widget shows
+  a coded offline reply and an email form instead.
+- Conversations are **signed**: the server signs the history it returns
+  (`lib/chat-signature.ts`) and refuses any history it didn't sign, so a
+  caller can't invent earlier AI replies to talk the bot out of its rules.
+  The key is `CHAT_SIGNING_SECRET`, or one derived from `XAI_API_KEY`.
+- "Email this chat to Adule" (`app/actions.ts`) emails **only Adule**, with
+  reply-to set to the visitor. Nothing is ever sent to an address a visitor
+  typed; the visitor's confirmation is shown in the chat. Capped at 3 per hour
+  per IP, with a honeypot, and all user text in the email HTML is escaped.
+
+## Analytics and cookies
+
+Google Analytics (`components/Analytics.tsx`) loads **only after the visitor
+clicks Accept** on the cookie banner. Before that, and after Decline, no GA
+script or cookie. "Cookie settings" in the footer reopens the banner, and
+declining after accepting clears the GA cookies and reloads the page.
+
+## Tests
 
 ```bash
-cd hiveforge
-git init
-git add .
-git commit -m "Initial HiveForge site"
-gh repo create hiveforge --public --source=. --push
-# or push manually to your GitHub repo
+npm test           # unit tests (node:test via tsx)
 ```
 
-### 2. Deploy to Vercel
+CI (`.github/workflows/ci.yml`) runs the tests and `npm run build` on every
+push and pull request.
 
-1. Go to [vercel.com](https://vercel.com) → "Add New Project"
-2. Import the `hiveforge` GitHub repo
-3. Framework preset: **Next.js** (auto-detected)
-4. Click **Deploy** — live in ~60 seconds
-5. Custom domain: Add `hiveforge.co.uk` in Vercel dashboard → Domains
+## Environment variables (Vercel)
 
-### 3. Local Development
+| Variable | Used for |
+|---|---|
+| `XAI_API_KEY` | Chat replies. Without it, the chat runs in email-fallback mode. |
+| `XAI_MODEL` | Optional; defaults to `grok-3`. |
+| `CHAT_SIGNING_SECRET` | Optional; signs chat history. Defaults to a key derived from `XAI_API_KEY`. |
+| `RESEND_API_KEY` | Chat emails. The `hiveforge.co.uk` domain must be verified in Resend. |
+| `NEXT_PUBLIC_GA_ID` | Optional Google Analytics 4 (only after cookie consent). |
+
+## Local development
 
 ```bash
 npm install
-npm run dev
-# Open http://localhost:3000
+npm run dev        # http://localhost:3000
+npm run build      # type-checks and validates every log post
+npm test           # unit tests
 ```
 
----
-
-## Next Steps for Adule
-
-### Immediate (before launch)
-- [X] Replace placeholder phone number in `FloatingCTA.tsx` with real number
-- [X] Add HiveForge logo image to `/public/logo.png` and update Navbar
-- [x] Connect contact form to a backend (options below)
-- [x] No fake testimonials — live work is Patch Access
-- [ ] Add real product screenshots of Patch Access if wanted
-
-### Form handler options
-- **Next.js API route** — Create `app/api/contact/route.ts` that sends email via Resend/SendGrid X
-
-### Post-launch integrations
-- [X] **Tidio chatbot** — Paste script tag in `layout.tsx` `<head>` for AI chatbot
-- [ ] **Google Analytics 4** — Add GA4 script to `layout.tsx`, or use `@next/third-parties`
-- [ ] **Google Search Console** — Verify domain, submit sitemap
-- [ ] **Google Business Profile** — Link website, add service areas
-
-### Performance checklist
-- [ ] Run Lighthouse audit — target 95+ on all metrics
-- [ ] Add `loading="lazy"` to any images below the fold
-- [ ] Test on real mobile devices (iPhone SE, Android mid-range)
-- [ ] Verify JSON-LD schema with Google Rich Results Test
-
----
-
-## Using This Site to Close Clients
-
-### The demo pitch
-> "This is our own site. Click Patch Access if you want a live operator system. Websites are £997. The full operator package is £2,000. You only pay if you are happy."
-
-### Upsell path
-1. **Core Website (£997)** — Marketing site, live in 48 hours.
-2. **Growth / Full retainers (£97 / £197/mo)** — Chatbot, SEO posts, Google Business.
-3. **Operator software (£2,000 package, or line items)** — Same shape as Patch Access.
-
-### Close technique
-After showing Patch Access: "I can have a website live in 48 hours, or fork the operator system onto your accounts. All I need is what you want built and 10 minutes on the phone."
-
----
-
-## Technical Notes
-
-- **Framework:** Next.js 15 (App Router) + TypeScript
-- **Styling:** Tailwind CSS with custom theme (hive/forge colors)
-- **Icons:** Lucide React
-- **Fonts:** DM Sans (loaded via Google Fonts CDN)
-- **Hosting:** Optimised for Vercel (also works on Netlify, Cloudflare Pages)
-- **SEO:** Full meta tags, Open Graph, JSON-LD LocalBusiness schema
-- **Performance:** No client-side JS except interactive components (form, nav menu, floating CTA). Static rendering for all content sections.
+With no `.env.local`, the site runs fully and the chat goes straight to its
+offline fallback, which is handy for testing that path.
