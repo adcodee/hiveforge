@@ -38,4 +38,4 @@ The first run of all ten, on 23 July, did not pass. One scenario failed and one 
 
 Ten of ten on every recorded run since. The lab never touches my real notes.
 
-It doesn't get run as often as it should.
+It doesn't get run as often as it should. The last run before this post went up was 4 November. Since then G had its biggest update yet, so I ran it again on 15 December: ten of ten. The lab itself hasn't been updated for that new work yet, so ten of ten proves the old rules still hold, not the new ones.
