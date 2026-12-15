@@ -30,7 +30,9 @@ After February, Nexus went quiet. Work was long hours and there was little to no
 
 I spent most of my time on other projects, using Claude and Grok instead. I realised how useless an AI can be without the right hardware.
 
-In mid-July I started again, smaller and more careful. This time it was G: a local companion that could talk on the desktop, read my notes, and report what had actually happened instead of inventing it.
+In mid-July I moved the machine from Windows to Ubuntu. The old backup of my first mock-up of G wouldn't open: the key for it had never been saved anywhere off the machine I'd just wiped. That one's mine.
+
+So instead of rebuilding the mock-up, I started again, smaller and more careful. This time it was G: a local companion that could talk on the desktop, read my notes, and report what had actually happened instead of inventing it.
 
 G's first day as code was 16 July: a chat window on a local model, a search over my notes so it knew what my projects were, a service that restarts it if it crashes, and the first watcher, plain code with no model in it, that notices when my notes change.
 
