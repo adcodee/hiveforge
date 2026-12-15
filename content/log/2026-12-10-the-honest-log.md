@@ -26,7 +26,7 @@ social:
     This page is the honest log: what I built, what broke, whether it was me or the AI, and the rule I added so it doesn't happen twice.
 ---
 
-I drive a taxi in Wiltshire: council school runs, hospital trips, airport transfers. Most days I also build software.
+I've driven a taxi in Wiltshire for three years: council school runs, hospital trips, airport transfers. Most days I also build software.
 
 I don't write most of the code myself. AI agents do. My job is the part around it:
 
