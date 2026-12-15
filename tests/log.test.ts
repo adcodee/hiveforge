@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getAllPosts, parsePostSource } from "../lib/log";
+import { getAllPosts, getGenesis, getNeighbours, parsePostSource } from "../lib/log";
 
 function post(overrides: Record<string, string> = {}, body = "The post body.") {
   const f = {
@@ -72,4 +72,21 @@ test("every real post in content/log is valid", () => {
   const posts = getAllPosts();
   assert.ok(posts.length > 0);
   for (let i = 1; i < posts.length; i++) assert.ok(posts[i - 1].date >= posts[i].date, "newest first");
+});
+
+test("genesis is the oldest post and reading in order walks every post once", () => {
+  const posts = getAllPosts(); // newest first
+  const genesis = getGenesis();
+  assert.ok(genesis);
+  assert.equal(genesis.slug, posts[posts.length - 1].slug);
+  assert.equal(getNeighbours(genesis.slug).earlier, undefined, "nothing before the start");
+  const walked: string[] = [];
+  let at: string | undefined = genesis.slug;
+  while (at) {
+    walked.push(at);
+    at = getNeighbours(at).later?.slug;
+  }
+  assert.deepEqual(walked, posts.map((p) => p.slug).reverse(), "Next walks oldest to newest");
+  assert.equal(getNeighbours(posts[0].slug).later, undefined, "nothing after the latest");
+  assert.deepEqual(getNeighbours("no-such-post"), {});
 });

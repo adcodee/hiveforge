@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import CookieBanner from "@/components/CookieBanner";
 import { OutcomeBadge } from "@/components/LogCard";
-import { formatDate, getAllPosts, getPost, renderMarkdown } from "@/lib/log";
+import { formatDate, getAllPosts, getGenesis, getNeighbours, getPost, renderMarkdown } from "@/lib/log";
 
 export const dynamicParams = false;
 
@@ -52,6 +52,8 @@ export default async function LogPostPage({
 }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
+  const { earlier, later } = getNeighbours(post.slug);
+  const genesis = getGenesis();
 
   return (
     <main>
@@ -84,6 +86,32 @@ export default async function LogPostPage({
               Whose fault: <span className="font-bold text-ink">{CAUSE_LABEL[post.cause]}</span>
             </p>
           </aside>
+
+          <nav aria-label="Read in order" className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+            {earlier ? (
+              <Link href={`/log/${earlier.slug}`} className="group block">
+                <span className="text-sm text-muted">← Earlier</span>
+                <span className="mt-1 block font-bold text-ink group-hover:text-gold">{earlier.title}</span>
+              </Link>
+            ) : (
+              <span className="text-sm text-muted">This is where the log starts.</span>
+            )}
+            {later ? (
+              <Link href={`/log/${later.slug}`} className="group block sm:text-right">
+                <span className="text-sm text-muted">Next →</span>
+                <span className="mt-1 block font-bold text-ink group-hover:text-gold">{later.title}</span>
+              </Link>
+            ) : (
+              <span className="text-sm text-muted sm:text-right">This is the latest post.</span>
+            )}
+          </nav>
+          {genesis && genesis.slug !== post.slug && (
+            <p className="mt-6 text-sm">
+              <Link href={`/log/${genesis.slug}`} className="font-bold text-muted underline underline-offset-2 hover:text-gold">
+                Genesis: read from the very first post
+              </Link>
+            </p>
+          )}
         </div>
       </article>
       <Footer />

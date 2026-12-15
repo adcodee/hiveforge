@@ -87,6 +87,20 @@ export function getPost(slug: string): LogPost | undefined {
   return getAllPosts().find((p) => p.slug === slug);
 }
 
+/** The posts either side of this one in time: `earlier` happened before it, `later` after. */
+export function getNeighbours(slug: string): { earlier?: LogPost; later?: LogPost } {
+  const posts = getAllPosts(); // newest first
+  const i = posts.findIndex((p) => p.slug === slug);
+  if (i < 0) return {};
+  return { earlier: posts[i + 1], later: i > 0 ? posts[i - 1] : undefined };
+}
+
+/** The very first post: where the log begins. */
+export function getGenesis(): LogPost | undefined {
+  const posts = getAllPosts();
+  return posts[posts.length - 1];
+}
+
 export function renderMarkdown(md: string): string {
   // Posts are written by the owner in this repo, not by visitors, so the HTML
   // marked produces is trusted content.
