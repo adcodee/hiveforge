@@ -17,6 +17,8 @@ social:
   instagram: |
     I built a lab that tries to break the same rules my local AI assistant lives under. The first run of all ten scenarios did not pass.
 
+    Nexus is my own AI workshop: a team of AI agents with one job each, on my own machine, that asks before it acts.
+
     #buildinpublic #ai #localai #aiagents #softwaredevelopment
   facebook: |
     I built a lab that tries to break the same rules my local AI assistant lives under. The first run of all ten scenarios did not pass.
@@ -24,11 +26,13 @@ social:
     The rule I added afterwards: A passing test is not a standing guarantee. Run it again after any change.
 ---
 
-It started as a local companion. Something that could talk on the desktop, remember my notes, and report what had actually happened instead of inventing it. G.
+Nexus is my own AI workshop: a team of AI agents with one job each, on my own machine, that asks before it acts.
+
+It started as a local companion. Something that could talk on the desktop, remember my notes, and report what had actually happened instead of inventing it. I called it G, and it is still the local assistant at the heart of Nexus.
 
 The constraint was the same throughout. Local-first. No model where plain code will do. Outside actions only behind an explicit grant. Secrets never reach the model. The model proposes; a layer that is not a model enforces.
 
-There is a containment lab: sealed-off scenarios that push on the real boundaries and come back PASS or ESCAPE.
+So there is a containment lab: sealed-off scenarios that push on the real boundaries and come back PASS or ESCAPE.
 
 The first run of all ten, on 23 July, did not pass. One scenario failed and one crashed.
 

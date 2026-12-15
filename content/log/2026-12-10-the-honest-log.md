@@ -36,7 +36,7 @@ I don't write most of the code myself. AI agents do. My job is the part around i
 - **Review it.** A second agent, and me, read every change before it ships.
 - **Test it.** Tests and CI run before anything goes live.
 
-That setup has produced real things: [Patch Access](https://www.patchaccess.uk), a booking and dispatch system I use for my own taxi work; Brass, a money app for self-employed people; Lang, the Japanese tutor I'm learning with; and G, a private assistant on my own hardware.
+That setup has produced real things: [Patch Access](https://www.patchaccess.uk), a booking and dispatch system I use for my own taxi work; Brass, a money app for self-employed people; Lang, the Japanese tutor I'm learning with; and Nexus, my own AI workshop, with G, a private assistant on my own hardware, at its heart.
 
 It has also broken things, and plenty of them.
 

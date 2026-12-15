@@ -17,6 +17,8 @@ social:
   instagram: |
     The backup job stopped when I moved the machine to a new operating system, and the check that should have shouted was looking in the wrong place. The old backups were behind a password I couldn't find.
 
+    Nexus is my own AI workshop: a team of AI agents with one job each, on my own machine, that asks before it acts.
+
     #buildinpublic #ai #localai #aiagents #softwaredevelopment
   facebook: |
     The backup job stopped when I moved the machine to a new operating system, and the check that should have shouted was looking in the wrong place. The old backups were behind a password I couldn't find.
@@ -24,7 +26,7 @@ social:
     The rule I added afterwards: A backup is not a backup until something has been restored from it. Prove it again after the machine changes.
 ---
 
-July's audit made me prove a restore.
+In July an audit of the whole system made me prove that a backup could actually be restored.
 
 In late August I moved the machine to a new operating system. The backup job stopped, and the health check that should have shouted was still looking where the old system kept things, so nobody told me until October.
 
