@@ -15,13 +15,13 @@ social:
 
     I don't write code. I say what I want in plain English, look at what comes back, say what's wrong with it, and go again.
 
-    People have asked whether they can have it. Not yet. The post says where it's at, and what you can copy today.
+    People have asked whether they can have it. Not yet, but it's going open source. The post says where it's at, and what you can copy today.
   instagram: |
     Nexus is my own AI workshop: a team of AI agents with one job each, on my own machine, that asks before it acts. 🤖
 
     No boss AI. One person over all of it. I don't write code, I iterate.
 
-    Can you have one? Not yet. The post says where it's at.
+    Can you have one? Not yet, but it's going open source.
 
     #buildinpublic #ai #localai #aiagents #softwaredevelopment
   facebook: |
@@ -29,7 +29,7 @@ social:
 
     No boss AI, one person over all of it. I don't write code; I say what I want, check what comes back, and go again.
 
-    Can you have one? Not yet. This post says what it is, where it's at, and what you can copy today.
+    Can you have one? Not yet, but it's going open source. This post says what it is, where it's at, and what you can copy today.
 ---
 
 Nexus is my own AI workshop. Several AI agents each hold one job, work inside one fenced folder on my own computer, and report to me. Nothing that matters happens without my yes. I watch and steer it from a desktop app and from my phone.
@@ -61,9 +61,13 @@ With one boss AI, one bad judgement can spread to everything it controls. With s
 
 ## Can I have it?
 
-Not yet. Nexus is built for one person, me, and it isn't something you can install.
+Not yet, but it's going open source.
 
-A smaller, cleaner version meant for other people is built and being tested: notes, reminders, a daily brief and chat, with your own model key or a local model. It isn't released, and there's no date. When it's ready, it'll be in this log first.
+- **N** is the open-source version of G: a template anyone can copy and make their own. Notes, reminders, a daily brief and chat, with your own model key or a local model. It's built and being tested.
+- **Nexus itself** will be open source too.
+- **The rules and the findings behind them** will be as well: an encyclopedia of what to do and what not to do when you build with AI, with the evidence for each.
+
+None of it is released yet, and there's no date. When it's ready, it'll be in this log first.
 
 If you want to ask about it, the chat button on this page reaches me.
 
