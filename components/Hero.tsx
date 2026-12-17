@@ -15,13 +15,18 @@ export default function Hero() {
           <h1 className="font-display text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[5.25rem]">
             Taxi driver building real software with AI&nbsp;agents.
           </h1>
-          <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-muted">
-            I drive a taxi in Wiltshire. The rest of the time I direct AI agents to
-            build the software my trade runs on. Every change goes in the log: what
-            shipped, what broke, whose fault it was, and the rule I added so it
-            doesn&apos;t happen twice.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 max-w-[38rem] space-y-5 text-lg leading-relaxed text-muted">
+            <p>
+              I drive a taxi in Wiltshire. The rest of the time I direct AI agents to build the software my trade runs on. Every change goes in the public log: what shipped, what broke, whose fault it was, and the rule I added so it doesn&apos;t happen twice.
+            </p>
+            <p>
+              This site is the record. Patch Access is the live booking and dispatch system I use every day. The log shows the process, the failures, and the fixes. No agency language, no team, no degree — just the work.
+            </p>
+            <p>
+              Open to project collaborations, grant applications, and early-stage conversations where the evidence is the work itself.
+            </p>
+          </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/log"
               className="inline-flex items-center justify-center bg-gold-fill px-6 py-3 font-semibold text-gold-ink hover:opacity-90"
@@ -33,6 +38,12 @@ export default function Hero() {
               className="inline-flex items-center justify-center border border-line px-6 py-3 font-semibold text-ink hover:border-gold"
             >
               See what I&apos;ve built
+            </a>
+            <a
+              href="mailto:adulegrant@hiveforge.co.uk"
+              className="inline-flex items-center justify-center border border-gold px-6 py-3 font-semibold text-gold hover:bg-gold hover:text-gold-ink"
+            >
+              Get in touch
             </a>
           </div>
         </div>

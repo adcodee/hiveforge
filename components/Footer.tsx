@@ -20,6 +20,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
             <a href="/#products" className="hover:text-gold">Products</a>
             <a href="/log" className="hover:text-gold">Build log</a>
+            <a href="mailto:adulegrant@hiveforge.co.uk" className="hover:text-gold">Contact</a>
             {SOCIAL_LINKS.map((s) => (
               <a
                 key={s.href}
@@ -38,6 +39,8 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} HiveForge, Adule Grant</p>
           <p>
             Built in Wiltshire.{" "}
+            <a href="mailto:adulegrant@hiveforge.co.uk" className="underline hover:text-gold">adulegrant@hiveforge.co.uk</a>
+            {" · "}
             <a href="/log/rss.xml" className="underline hover:text-gold">RSS</a>
             {" · "}
             <a href="/privacy" className="underline hover:text-gold">Privacy Policy</a>
